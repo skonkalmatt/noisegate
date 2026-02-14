@@ -1,0 +1,16 @@
+[package]
+name = "ng-app"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+ng-audio = { path = "../ng-audio" }
+ng-pipeline = { path = "../ng-pipeline" }
+eframe = "0.29"
+egui = "0.29"
+tray-icon = "0.17"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+anyhow = { workspace = true }
+tracing = { workspace = true }
+dirs = "5"

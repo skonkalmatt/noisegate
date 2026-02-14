@@ -1,0 +1,14 @@
+[package]
+name = "ng-dsp"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rustfft = "6"
+ndarray = "0.16"
+ort = { version = "2.0.0-rc.11", default-features = false, features = ["std", "ndarray", "copy-dylibs", "download-binaries", "tls-native-vendored"] }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+approx = "0.5"

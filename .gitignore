@@ -1,0 +1,6 @@
+/target
+models/DeepFilterNet3/*.onnx
+models/DeepFilterNet3/config.ini
+*.exe
+*.dll
+*.pdb

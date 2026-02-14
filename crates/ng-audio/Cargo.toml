@@ -1,0 +1,10 @@
+[package]
+name = "ng-audio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+cpal = "0.15"
+ringbuf = "0.4"
+anyhow = { workspace = true }
+tracing = { workspace = true }
