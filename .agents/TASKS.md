@@ -7,12 +7,17 @@ Status key: `[ ]` = unclaimed | `[>]` = in progress | `[✓]` = done | `[✗]` =
 ## 🚨 CRITICAL PATH (Phase 1 - MVP)
 
 ### Build & Run
-- [ ] **Engineer:** Attempt release build on Windows (`cargo build --release`)
+- [>] **Engineer (Agent Engineer @ 2026-02-15 22:29 ET):** Pivot to cross-platform: build + run on Linux using `cpal` (no WASAPI-only assumptions)
+  - Confirm `cpal` is the only audio I/O surface (no direct WASAPI bindings)
+  - `cargo build --release` in the Linux container
+  - Run the app on Linux with a basic passthrough pipeline (even before DeepFilter)
+  - Document how to select input/output devices on Linux
   - Document any build errors
-  - Verify ONNX models are present in `models/DeepFilterNet3/`
-  - If build succeeds, run `noisegate.exe` and screenshot the UI
+  - Verify ONNX models are present in `models/DeepFilterNet3/` (or stub DSP if not yet wired)
+  - If build succeeds, run the binary and capture logs / screenshots
   - **Due:** Next heartbeat
-  - **Definition of Done:** Binary runs without crashing
+  - **Definition of Done:** Binary runs without crashing on Linux; audio device enumeration works
+  - **Status:** Unblocked by pivot (Linux is now the primary dev environment)
 
 - [ ] **QA:** Once engineer confirms build works, test basic audio flow
   - Set up VB-Cable → NoiseGate → speakers

@@ -1,12 +1,12 @@
 # NoiseGate Roadmap
 
-**Mission:** Ship a working Windows app that filters Discord audio in real-time so Savya can use it today.
+**Mission:** Ship a working cross-platform app (Linux dev + Windows/Mac support) that filters Discord audio in real-time so Savya can use it today.
 
 ## Phase 1: MVP - User Can Actually Use It (THIS WEEK)
-**Goal:** Savya installs it, configures Discord, and hears filtered audio. It works.
+**Goal:** Savya runs it locally on Linux first (in-container dev), then we package for Windows/Mac. The core pipeline works end-to-end and audibly reduces mouth/chewing noise.
 
 Priority order:
-1. **Verify build works** - Can we compile and run the current codebase?
+1. **Verify build works on Linux** - Can we compile and run the current codebase in the container?
 2. **Test on real Discord audio** - Does it actually filter mouth noises/chewing?
 3. **Fix show-stoppers** - Crashes, audio dropouts, unusable latency
 4. **Simple installer** - One-click setup (no "cargo build" for end user)

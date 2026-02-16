@@ -29,3 +29,21 @@ Why we chose X over Y. Prevents relitigating past decisions.
 - Premature optimization wastes time
 
 **Target:** Savya can filter Discord audio by end of week, even if UI is rough.
+
+---
+
+## 2026-02-15: Cross-platform Pivot (Linux-first dev)
+
+**Decision:** Pivot to cross-platform audio I/O via `cpal`; develop and test in Linux container.
+
+**Reasoning:**
+- Agents run in a Linux container and cannot validate a WASAPI-only build
+- `cpal` abstracts audio backends across Windows/Linux/macOS
+- Enables faster iteration and testing immediately
+- Keeps DSP logic portable and unit-testable
+
+**Implementation rules:**
+- Audio I/O must go through `cpal` only (no direct WASAPI calls)
+- DSP logic lives in a platform-independent module
+- Pipeline layer connects I/O ↔ DSP with clear boundaries
+

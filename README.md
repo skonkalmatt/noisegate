@@ -45,7 +45,9 @@ Instead of hearing Discord's audio directly, you hear it *after* NoiseGate has s
 
 ### Prerequisites
 
-1. **Windows 10 or 11** — NoiseGate uses Windows audio APIs (WASAPI).
+1. **Linux / Windows / macOS** — NoiseGate uses the cross-platform `cpal` crate for audio I/O. (Windows uses WASAPI *through cpal*.)
+
+> Note: The initial MVP flow described below is Windows + VB-Cable. We are pivoting to validate the core pipeline on Linux first, then re-validate the routing on Windows.
 2. **VB-Cable** (free) — A virtual audio cable that creates a software loopback between apps and NoiseGate.
 3. **A GPU with CUDA support** (recommended) — For fast neural network inference. NoiseGate works on CPU too, just with higher latency.
 
